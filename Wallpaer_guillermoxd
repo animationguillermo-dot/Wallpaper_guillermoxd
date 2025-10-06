@@ -1,0 +1,52 @@
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui", playerGui)
+screenGui.Name = "WallpaperMenu"
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 300, 0, 200)
+frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BackgroundTransparency = 0.2
+
+local textLabel = Instance.new("TextLabel", frame)
+textLabel.Size = UDim2.new(1, 0, 0.4, 0)
+textLabel.Position = UDim2.new(0, 0, 0, 10)
+textLabel.BackgroundTransparency = 1
+textLabel.Text = "wallpaper_guillermoxd?"
+textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+textLabel.TextScaled = true
+textLabel.Font = Enum.Font.GothamBold
+
+local yesButton = Instance.new("TextButton", frame)
+yesButton.Size = UDim2.new(0.6, 0, 0.25, 0)
+yesButton.Position = UDim2.new(0.2, 0, 0.5, 0)
+yesButton.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+yesButton.Text = "Yes"
+yesButton.TextScaled = true
+yesButton.Font = Enum.Font.GothamBold
+
+local noButton = Instance.new("TextButton", frame)
+noButton.Size = UDim2.new(0.6, 0, 0.25, 0)
+noButton.Position = UDim2.new(0.2, 0, 0.78, 0)
+noButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+noButton.Text = "No"
+noButton.TextScaled = true
+noButton.Font = Enum.Font.GothamBold
+
+yesButton.MouseButton1Click:Connect(function()
+	local sky = Instance.new("Sky")
+	sky.SkyboxBk = "rbxassetid://127626823140361"
+	sky.SkyboxDn = "rbxassetid://127626823140361"
+	sky.SkyboxFt = "rbxassetid://127626823140361"
+	sky.SkyboxLf = "rbxassetid://127626823140361"
+	sky.SkyboxRt = "rbxassetid://127626823140361"
+	sky.SkyboxUp = "rbxassetid://127626823140361"
+	sky.Parent = game.Lighting
+	screenGui:Destroy()
+end)
+
+noButton.MouseButton1Click:Connect(function()
+	screenGui:Destroy()
+end)
