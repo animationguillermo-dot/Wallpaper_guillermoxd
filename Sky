@@ -1,0 +1,12 @@
+local Sky = "rbxassetid://127626823140361"
+
+local sky = game.Lighting:FindFirstChildOfClass("Sky")
+
+if not sky then
+    sky = Instance.new("Sky")
+    sky.Parent = game.Lighting
+end
+
+sky.Skybox = Sky
+
+print("wallpaper_guillermoxd?'")
